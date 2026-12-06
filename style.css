@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light;
+  --mint: #b9e3bd;
+  --mint-dark: #8fc996;
+  --ink: #111111;
+  --paper: #ffffff;
+  --soft-white: #f7fbf7;
+  font-family: "Comic Sans MS", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.topbar {
+  min-height: 72px;
+  background: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+}
+
+.app {
+  width: min(900px, 92%);
+  margin: 0 auto;
+  min-height: calc(100vh - 72px);
+}
+
+.screen {
+  display: none;
+  min-height: calc(100vh - 72px);
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-circle {
+  width: 150px;
+  height: 150px;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft-white);
+  margin-bottom: 20px;
+}
+
+.avatar-initials {
+  font-size: 64px;
+  font-weight: 900;
+}
+
+.profile-name-input {
+  width: min(520px, 100%);
+  margin: 0 0 52px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  text-align: center;
+}
+
+.profile-name-input:focus {
+  outline: none;
+  border-bottom-color: var(--mint-dark);
+}
+
+.progress-label {
+  width: min(620px, 100%);
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  width: min(620px, 100%);
+  height: 38px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--paper);
+  margin-bottom: 72px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--mint-dark);
+  transition: width 0.35s ease;
+}
+
+.big-button {
+  width: min(760px, 100%);
+  padding: 22px 28px;
+  border: 10px solid var(--mint);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.big-button:hover {
+  background: var(--soft-white);
+}
+
+.privacy-note {
+  margin-top: 24px;
+  max-width: 560px;
+  font-size: 0.95rem;
+  color: #445246;
+}
+
+.session-status {
+  width: min(720px, 100%);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.flashcard {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.ipa {
+  margin: 0 0 12px;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 800;
+}
+
+.word {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 900;
+}
+
+.feedback {
+  min-height: 36px;
+  margin: 0 0 28px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.soft-button {
+  min-width: 210px;
+  padding: 18px 24px;
+  border: 8px solid var(--mint);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.soft-button:hover:not(:disabled) {
+  background: var(--soft-white);
+}
+
+.soft-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.soft-button.recording {
+  background: #ffd4d4;
+  border-color: #e88f8f;
+}
+
+.self-check {
+  margin-top: 42px;
+}
+
+.self-check p {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.success {
+  border-color: var(--mint-dark);
+}
+
+.hidden {
+  display: none;
+}
+
+.completion-card {
+  width: min(760px, 100%);
+}
+
+.completion-card h2 {
+  margin: 0 0 24px;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 900;
+}
+
+.completion-card p {
+  font-size: 1.35rem;
+  margin-bottom: 42px;
+}
+
+@media (max-width: 650px) {
+  .screen {
+    padding: 28px 12px;
+  }
+
+  .action-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .soft-button {
+    width: min(320px, 100%);
+  }
+}
